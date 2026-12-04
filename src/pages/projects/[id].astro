@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { published, fmtDate } from '../../lib';
+import { url } from '../../site';
+export async function getStaticPaths() {
+  return (await published('projects')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base side="pro" title={d.title} description={d.summary}>
+  <p class="meta"><a href={url('projects/')}>← Projects</a> · {fmtDate(d.date)}</p>
+  <h1>{d.title}</h1>
+  <p class="lead">{d.summary}</p>
+  <ul class="tags">{d.tech.map((t) => <li>{t}</li>)}</ul>
+  <p>{d.url && <a href={d.url}>Live site</a>}{d.url && d.repo && ' · '}{d.repo && <a href={d.repo}>Code</a>}</p>
+  <article class="prose"><Content /></article>
+</Base>

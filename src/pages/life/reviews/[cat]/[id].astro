@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { url } from '../../../../site';
+import { published, fmtDate, stars, catSlug, categories } from '../../../../lib';
+export async function getStaticPaths() {
+  return (await published('reviews')).map((entry) => ({
+    params: { cat: catSlug(entry.data.category), id: entry.id }, props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const c = categories.find((x) => x.key === d.category)!;
+---
+<Base side="life" title={`${d.title} review`}>
+  <p class="meta"><a href={url(`life/reviews/${c.slug}/`)}>← {c.label}</a> · {fmtDate(d.date)}</p>
+  <h1>{d.title}</h1>
+  <p class="lead">{d.creator && `${d.creator} · `}<span class="stars" aria-label={`${d.rating} out of 5`}>{stars(d.rating)}</span> {d.rating}/5</p>
+  <article class="prose"><Content /></article>
+</Base>

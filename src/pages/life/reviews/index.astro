@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ReviewList from '../../../components/ReviewList.astro';
+import { published } from '../../../lib';
+const items = await published('reviews');
+---
+<Base side="life" title="Reviews">
+  <h1>Reviews</h1>
+  <p class="lead">Out of five stars.</p>
+  <ReviewList items={items} />
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, url } from '../site';
+import { resume as r } from '../resume';
+const empty = !r.summary && !r.experience.length && !r.education.length && !r.skills.length;
+---
+<Base side="pro" title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
+  <h1>{site.name}</h1>
+  <p class="lead">{site.role} · {site.location}</p>
+  {r.pdf && <p><a class="button" href={url(r.pdf)}>Download PDF</a></p>}
+  {empty && <p class="empty">The full resume is being updated. Check back soon.</p>}
+  {r.summary && <p>{r.summary}</p>}
+  {r.experience.length > 0 && <>
+    <h2>Experience</h2>
+    {r.experience.map((e) => (
+      <section>
+        <h3>{e.role} · {e.org}</h3>
+        <p class="meta">{e.when}</p>
+        <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+      </section>
+    ))}
+  </>}
+  {r.education.length > 0 && <>
+    <h2>Education</h2>
+    {r.education.map((e) => (
+      <section><h3>{e.degree}</h3><p class="meta">{e.school} · {e.when}</p>{e.notes && <p>{e.notes}</p>}</section>
+    ))}
+  </>}
+  {r.skills.length > 0 && <>
+    <h2>Skills</h2>
+    {r.skills.map((s) => <p><strong>{s.group}:</strong> {s.items.join(', ')}</p>)}
+  </>}
+</Base>

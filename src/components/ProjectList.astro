@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../site';
+interface Props { items: CollectionEntry<'projects'>[] }
+const { items } = Astro.props;
+---
+{items.length === 0
+  ? <p class="empty">Projects are on the way. Check back soon.</p>
+  : <ul class="list">
+      {items.map((p) => (
+        <li>
+          <a class="title" href={url(`projects/${p.id}/`)}>{p.data.title}</a>
+          <div>{p.data.summary}</div>
+          <ul class="tags">{p.data.tech.map((t) => <li>{t}</li>)}</ul>
+        </li>
+      ))}
+    </ul>}

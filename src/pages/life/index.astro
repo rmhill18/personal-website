@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../site';
+import { published, fmtDate, stars, catSlug } from '../../lib';
+const diary = (await published('diary')).slice(0, 3);
+const reviews = (await published('reviews')).slice(0, 3);
+---
+<Base side="life" title="Off the clock" description="Diary, reviews and photos.">
+  <h1>Off the clock</h1>
+  <p class="lead">Movies, music, art, the gym and whatever else is on my mind. Opinions here are my own and not always gentle.</p>
+  <div class="cards">
+    <a class="card" href={url('life/diary/')}><h3>Diary</h3><span class="muted">Notes on days, ideas and progress.</span></a>
+    <a class="card" href={url('life/reviews/')}><h3>Reviews</h3><span class="muted">Movies, music and clothes, rated honestly.</span></a>
+    <a class="card" href={url('life/photos/')}><h3>Photos</h3><span class="muted">Canyon, Amarillo and wherever else.</span></a>
+  </div>
+  <h2>Latest diary</h2>
+  {diary.length ? <ul class="list">{diary.map((e) => <li><a class="title" href={url(`life/diary/${e.id}/`)}>{e.data.title}</a> <span class="meta">· {fmtDate(e.data.date)}</span></li>)}</ul>
+    : <p class="empty">No entries yet.</p>}
+  <h2>Latest reviews</h2>
+  {reviews.length ? <ul class="list">{reviews.map((r) => <li><a class="title" href={url(`life/reviews/${catSlug(r.data.category)}/${r.id}/`)}>{r.data.title}</a> <span class="stars">{stars(r.data.rating)}</span></li>)}</ul>
+    : <p class="empty">No reviews yet.</p>}
+</Base>

@@ -1,0 +1,42 @@
+---
+import '../styles.css';
+import { site, url } from '../site';
+interface Props { title?: string; description?: string; side: 'pro' | 'life' }
+const { title, description = site.tagline, side } = Astro.props;
+const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const nav = side === 'pro'
+  ? [['', 'Home'], ['projects/', 'Projects'], ['resume/', 'Resume']]
+  : [['life/', 'Off the clock'], ['life/diary/', 'Diary'], ['life/reviews/', 'Reviews'], ['life/photos/', 'Photos']];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" data-side={side}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {side === 'life' && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href={url(side === 'pro' ? '' : 'life/')}>{site.name}</a>
+      <nav>
+        {nav.map(([p, label]) => {
+          const href = url(p);
+          const active = p === '' || p === 'life/' ? here === href : here.startsWith(href);
+          return <a href={href} aria-current={active ? 'page' : undefined}>{label}</a>;
+        })}
+      </nav>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap foot">
+      {side === 'pro'
+        ? <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+        : <span>The personal side of things. <a href={url('')}>Professional site →</a></span>}
+    </footer>
+  </body>
+</html>

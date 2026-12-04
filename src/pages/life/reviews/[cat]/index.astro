@@ -1,0 +1,14 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ReviewList from '../../../../components/ReviewList.astro';
+import { published, categories } from '../../../../lib';
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { cat: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = (await published('reviews')).filter((r) => r.data.category === c.key);
+---
+<Base side="life" title={`${c.label} reviews`}>
+  <h1>{c.label} reviews</h1>
+  <ReviewList items={items} current={c.slug} />
+</Base>
