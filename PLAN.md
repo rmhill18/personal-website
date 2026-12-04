@@ -3,7 +3,7 @@
 Read this before working in this repo. Update **Current status** after each step.
 
 ## Goal
-One public home base for Rhett: a software developer and AI enthusiast in Canyon/Amarillo, TX.
+One public home base for Rhett: a software developer and AI enthusiast in Amarillo, TX.
 It has two sides that never mix:
 
 | Side | Audience | Pages | Linked from proposals and emails? |

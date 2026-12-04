@@ -2,7 +2,7 @@
 export const site = {
   name: 'Rhett Hill',
   role: 'Software developer & AI enthusiast',
-  location: 'Canyon / Amarillo, TX',
+  location: 'Amarillo, TX',
   tagline: 'I build practical software and AI tools that save people time.',
   // "Now" section on the home page (idea from nownownow.com). Keep it short.
   now: [

@@ -11,7 +11,7 @@ const reviews = (await published('reviews')).slice(0, 3);
   <div class="cards">
     <a class="card" href={url('life/diary/')}><h3>Diary</h3><span class="muted">Notes on days, ideas and progress.</span></a>
     <a class="card" href={url('life/reviews/')}><h3>Reviews</h3><span class="muted">Movies, music and clothes, rated honestly.</span></a>
-    <a class="card" href={url('life/photos/')}><h3>Photos</h3><span class="muted">Canyon, Amarillo and wherever else.</span></a>
+    <a class="card" href={url('life/photos/')}><h3>Photos</h3><span class="muted">Amarillo and wherever else.</span></a>
   </div>
   <h2>Latest diary</h2>
   {diary.length ? <ul class="list">{diary.map((e) => <li><a class="title" href={url(`life/diary/${e.id}/`)}>{e.data.title}</a> <span class="meta">· {fmtDate(e.data.date)}</span></li>)}</ul>
