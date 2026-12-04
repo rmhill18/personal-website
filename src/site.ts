@@ -13,7 +13,7 @@ export const site = {
   links: {
     github: 'https://github.com/rmhill18',
     linkedin: '',
-    email: '',
+    email: 'rmhill529@yahoo.com',
   },
 };
 

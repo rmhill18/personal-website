@@ -17,7 +17,7 @@ It has two sides that never mix:
 - **Hosting:** GitHub Pages from the public repo `rmhill18/personal-website`, deployed by GitHub Actions on every push to `main`. Free, and business use is allowed.
 - **Address:** `https://rmhill18.github.io/personal-website/` for now. A custom domain (about $10–12/yr) can be added later: set `site` and drop `base` in `astro.config.mjs`, then add a `public/CNAME`.
 - **Education** goes on the resume as normal.
-- No private details (email, phone) go on the site until Rhett gives the ones he wants public.
+- Contact email shown on the site: rmhill529@yahoo.com (approved by Rhett 2026-12-04). Other links and resume details come later.
 
 ## Stack
 - **Astro 7**, a static site generator. Every entry is a Markdown file, so adding a diary post or review means adding one file.
