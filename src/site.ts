@@ -1,20 +1,18 @@
-// Edit these to change what the whole site says about you.
-export const site = {
-  name: 'Rhett Hill',
-  role: 'Software developer & AI enthusiast',
-  location: 'Amarillo, TX',
-  tagline: 'I build practical software and AI tools that save people time.',
-  // "Now" section on the home page (idea from nownownow.com). Keep it short.
-  now: [
-    'Building AI automation tools and small web apps.',
-    'Open to freelance projects and junior developer roles.',
-  ],
-  // Only links you want public. Leave a value empty ('') to hide it.
-  links: {
-    github: 'https://github.com/rmhill18',
-    linkedin: '',
-    email: 'rmhill529@yahoo.com',
-  },
+// Site text lives in src/data/site.json and src/data/resume.json (editable in /admin/).
+import siteData from './data/site.json';
+import resumeData from './data/resume.json';
+
+export const site = siteData as {
+  name: string; role: string; location: string; tagline: string; now: string[];
+  links: { github?: string; linkedin?: string; email?: string }; life_intro: string;
+};
+
+export const resume = resumeData as {
+  summary: string;
+  experience: { role: string; org: string; when: string; points: string[] }[];
+  education: { school: string; degree: string; when: string; notes?: string }[];
+  skills: { group: string; items: string[] }[];
+  pdf: string;
 };
 
 export const initials = site.name.split(' ').map((w) => w[0]).join('').slice(0, 2);
@@ -23,7 +21,7 @@ export const contactLinks = () =>
     .filter(([, v]) => v)
     .map(([k, v]) => ({
       label: k === 'github' ? 'GitHub' : k === 'linkedin' ? 'LinkedIn' : 'Email',
-      href: k === 'email' ? `mailto:${v}` : v,
+      href: k === 'email' ? `mailto:${v}` : v!,
       text: k === 'email' ? v : undefined,
     }));
 

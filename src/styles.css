@@ -142,3 +142,9 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); box-sha
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .site-head, .site-foot, .actions, .button { display: none !important; } body { background: #fff; color: #000; } }
+
+/* Editor-only buttons (revealed by a script when the editor has been used in this browser) */
+.edit-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: .92rem; text-decoration: none; white-space: nowrap; }
+.edit-btn:hover { filter: brightness(1.08); }
+.edit-btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }

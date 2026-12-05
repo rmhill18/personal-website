@@ -1,11 +1,12 @@
 ---
+import EditorButton from '../../components/EditorButton.astro';
 import Base from '../../layouts/Base.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { published } from '../../lib';
 const projects = await published('projects');
 ---
 <Base side="pro" title="Projects" description="Software and AI projects.">
-  <h1>Projects</h1>
+  <div class="title-row"><h1>Projects</h1><EditorButton collection="projects" label="New project" /></div>
   <p class="lead">Things I've built: what they do, who they help, and the tools behind them.</p>
   <div class="section"><ProjectList items={projects} /></div>
 </Base>

@@ -1,25 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Empty from '../../components/Empty.astro';
+import EditorButton from '../../components/EditorButton.astro';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-// Drop images in src/assets/photos/. The file name becomes the caption.
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
-const photos = Object.entries(files)
-  .map(([path, mod]) => {
-    const name = path.split('/').pop()!.replace(/\.\w+$/, '');
-    const caption = name.replace(/^\d{4}-\d{2}-\d{2}-?/, '').replace(/[-_]+/g, ' ').trim();
-    return { src: mod.default, caption: caption.charAt(0).toUpperCase() + caption.slice(1), name };
-  })
-  .sort((a, b) => b.name.localeCompare(a.name));
+import { published, photoImage, fmtDate } from '../../lib';
+const photos = (await published('photos'))
+  .map((p) => ({ ...p.data, src: photoImage(p.data.image) }))
+  .filter((p) => p.src);
 ---
 <Base side="life" title="Photos">
-  <h1>Photos</h1>
+  <div class="title-row"><h1>Photos</h1><EditorButton collection="photos" label="Add photo" /></div>
   <p class="lead">Amarillo and wherever else. Tap a photo to see it full size.</p>
   <div class="section">
     {photos.length === 0 ? <Empty title="No photos yet." text="The first ones are coming soon." />
       : <div class="gallery">{photos.map((p) => (
-          <figure><a href={p.src.src}><Image src={p.src} alt={p.caption} width={640} /></a><figcaption>{p.caption}</figcaption></figure>
+          <figure><a href={p.src!.src}><Image src={p.src!} alt={p.caption || 'Photo'} width={640} /></a>
+            <figcaption>{p.caption}{p.caption && ' · '}{fmtDate(p.date)}</figcaption></figure>
         ))}</div>}
   </div>
 </Base>

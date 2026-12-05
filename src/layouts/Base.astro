@@ -53,5 +53,8 @@ const links = contactLinks();
             </>}
       </div>
     </footer>
+    <script is:inline>
+      try { if (localStorage.getItem('rh-editor') === '1') document.querySelectorAll('[data-editor-only]').forEach((el) => (el.hidden = false)); } catch {}
+    </script>
   </body>
 </html>

@@ -38,4 +38,14 @@ const reviews = defineCollection({
   }),
 });
 
-export const collections = { projects, diary, reviews };
+const photos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/photos' }),
+  schema: z.object({
+    image: z.string(), // file name of an image saved next to the entry
+    caption: z.string().default(''),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, diary, reviews, photos };

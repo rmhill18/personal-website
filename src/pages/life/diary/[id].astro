@@ -1,4 +1,5 @@
 ---
+import EditorButton from '../../../components/EditorButton.astro';
 import Base from '../../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { url } from '../../../site';
@@ -12,7 +13,7 @@ const { Content } = await render(entry);
 ---
 <Base side="life" title={entry.data.title}>
   <a class="back" href={url('life/diary/')}>← All entries</a>
-  <h1>{entry.data.title}</h1>
+  <div class="title-row"><h1>{entry.data.title}</h1><EditorButton collection="diary" entry={entry.id} /></div>
   <p class="meta">{fmtDate(entry.data.date)} {entry.data.mood && <span class="badge">{entry.data.mood}</span>}</p>
   <article class="prose"><Content /></article>
   {(newer || older) && <div class="cards section">

@@ -1,11 +1,12 @@
 ---
+import EditorButton from '../../../components/EditorButton.astro';
 import Base from '../../../layouts/Base.astro';
 import ReviewList from '../../../components/ReviewList.astro';
 import { published } from '../../../lib';
 const items = await published('reviews');
 ---
 <Base side="life" title="Reviews">
-  <h1>Reviews</h1>
+  <div class="title-row"><h1>Reviews</h1><EditorButton collection="reviews" label="New review" /></div>
   <p class="lead">Movies, music and clothes, rated out of five stars.</p>
   <ReviewList items={items} />
 </Base>
