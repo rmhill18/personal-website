@@ -1,13 +1,14 @@
 ---
 import '../styles.css';
-import { site, url } from '../site';
+import { site, url, initials, contactLinks } from '../site';
 interface Props { title?: string; description?: string; side: 'pro' | 'life' }
 const { title, description = site.tagline, side } = Astro.props;
 const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const nav = side === 'pro'
   ? [['', 'Home'], ['projects/', 'Projects'], ['resume/', 'Resume']]
-  : [['life/', 'Off the clock'], ['life/diary/', 'Diary'], ['life/reviews/', 'Reviews'], ['life/photos/', 'Photos']];
+  : [['life/', 'Overview'], ['life/diary/', 'Diary'], ['life/reviews/', 'Reviews'], ['life/photos/', 'Photos']];
 const here = Astro.url.pathname;
+const links = contactLinks();
 ---
 <!doctype html>
 <html lang="en" data-side={side}>
@@ -22,21 +23,35 @@ const here = Astro.url.pathname;
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href={url(side === 'pro' ? '' : 'life/')}>{site.name}</a>
-      <nav>
-        {nav.map(([p, label]) => {
-          const href = url(p);
-          const active = p === '' || p === 'life/' ? here === href : here.startsWith(href);
-          return <a href={href} aria-current={active ? 'page' : undefined}>{label}</a>;
-        })}
-      </nav>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap top">
+        <a class="brand" href={url(side === 'pro' ? '' : 'life/')}>
+          <span class="mono" aria-hidden="true">{initials}</span>
+          <span>{site.name}{side === 'life' && <span class="muted"> · off the clock</span>}</span>
+        </a>
+        <nav aria-label="Main">
+          {nav.map(([p, label]) => {
+            const href = url(p);
+            const active = p === '' || p === 'life/' ? here === href : here.startsWith(href);
+            return <a href={href} aria-current={active ? 'page' : undefined}>{label}</a>;
+          })}
+        </nav>
+      </div>
     </header>
-    <main class="wrap"><slot /></main>
-    <footer class="wrap foot">
-      {side === 'pro'
-        ? <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
-        : <span>The personal side of things. <a href={url('')}>Professional site →</a></span>}
+    <main id="content" class="wrap"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap foot">
+        {side === 'pro'
+          ? <>
+              <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+              <span class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</span>
+            </>
+          : <>
+              <span>The personal side of {site.name.split(' ')[0]}'s site.</span>
+              <a href={url('')}>Professional site →</a>
+            </>}
+      </div>
     </footer>
   </body>
 </html>

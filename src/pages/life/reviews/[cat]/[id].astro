@@ -1,8 +1,9 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import Stars from '../../../../components/Stars.astro';
 import { render } from 'astro:content';
 import { url } from '../../../../site';
-import { published, fmtDate, stars, catSlug, categories } from '../../../../lib';
+import { published, fmtDate, catSlug, categories } from '../../../../lib';
 export async function getStaticPaths() {
   return (await published('reviews')).map((entry) => ({
     params: { cat: catSlug(entry.data.category), id: entry.id }, props: { entry },
@@ -14,8 +15,12 @@ const d = entry.data;
 const c = categories.find((x) => x.key === d.category)!;
 ---
 <Base side="life" title={`${d.title} review`}>
-  <p class="meta"><a href={url(`life/reviews/${c.slug}/`)}>← {c.label}</a> · {fmtDate(d.date)}</p>
+  <a class="back" href={url(`life/reviews/${c.slug}/`)}>← {c.label}</a>
   <h1>{d.title}</h1>
-  <p class="lead">{d.creator && `${d.creator} · `}<span class="stars" aria-label={`${d.rating} out of 5`}>{stars(d.rating)}</span> {d.rating}/5</p>
+  {d.creator && <p class="lead">{d.creator}</p>}
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center">
+    <Stars rating={d.rating} /><span class="score">{d.rating} / 5</span>
+    <span class="badge">{d.category}</span><span class="meta">Reviewed {fmtDate(d.date)}</span>
+  </div>
   <article class="prose"><Content /></article>
 </Base>

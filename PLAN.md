@@ -43,4 +43,7 @@ It has two sides that never mix:
 - Run `npm run dev` to preview, then commit and push. The site redeploys in about a minute.
 
 ## Current status
-- 2026-12-04: Phase 1 built and pushed. Waiting on Rhett for resume details, the about text and which contact links to show.
+- 2026-12-04: Phase 1 built and pushed. Live at https://rmhill18.github.io/personal-website/. Contact email set.
+- 2026-12-04: UI cleanup: sticky header, hero with monogram and buttons, project cards, star ratings, diary/review rows, friendlier empty states, light and dark themes, phone layout checked.
+- Next: Rhett supplies content (see the checklist in the last session): resume, about text, photo, projects, links, first diary/review/photos.
+- Preview for comments: claude.ai artifact 51c8468c-6b9b-40bf-a6aa-cdcce193a1a9, built with `PUBLIC_SHOW_DRAFTS=1 npx astro build --base / --outDir <dir>` and bundled into one hash-routed page.

@@ -1,22 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DiaryList from '../../components/DiaryList.astro';
+import ReviewList from '../../components/ReviewList.astro';
 import { url } from '../../site';
-import { published, fmtDate, stars, catSlug } from '../../lib';
-const diary = (await published('diary')).slice(0, 3);
-const reviews = (await published('reviews')).slice(0, 3);
+import { published } from '../../lib';
+const diary = await published('diary');
+const reviews = await published('reviews');
+const photoCount = Object.keys(import.meta.glob('../../assets/photos/*.{jpg,jpeg,png,webp}')).length;
+const count = (n: number, word: string) => (n ? `${n} ${word}${n === 1 ? '' : 's'}` : 'Coming soon');
+const sections = [
+  { href: 'life/diary/', title: 'Diary', text: 'Notes on days, ideas and progress.', n: count(diary.length, 'entry').replace('entrys', 'entries') },
+  { href: 'life/reviews/', title: 'Reviews', text: 'Movies, music and clothes, rated honestly.', n: count(reviews.length, 'review') },
+  { href: 'life/photos/', title: 'Photos', text: 'Amarillo and wherever else.', n: count(photoCount, 'photo') },
+];
 ---
 <Base side="life" title="Off the clock" description="Diary, reviews and photos.">
   <h1>Off the clock</h1>
   <p class="lead">Movies, music, art, the gym and whatever else is on my mind. Opinions here are my own and not always gentle.</p>
-  <div class="cards">
-    <a class="card" href={url('life/diary/')}><h3>Diary</h3><span class="muted">Notes on days, ideas and progress.</span></a>
-    <a class="card" href={url('life/reviews/')}><h3>Reviews</h3><span class="muted">Movies, music and clothes, rated honestly.</span></a>
-    <a class="card" href={url('life/photos/')}><h3>Photos</h3><span class="muted">Amarillo and wherever else.</span></a>
+  <div class="cards section">
+    {sections.map((s) => (
+      <a class="card" href={url(s.href)}><h3>{s.title}</h3><p>{s.text}</p><span class="more">{s.n} →</span></a>
+    ))}
   </div>
-  <h2>Latest diary</h2>
-  {diary.length ? <ul class="list">{diary.map((e) => <li><a class="title" href={url(`life/diary/${e.id}/`)}>{e.data.title}</a> <span class="meta">· {fmtDate(e.data.date)}</span></li>)}</ul>
-    : <p class="empty">No entries yet.</p>}
-  <h2>Latest reviews</h2>
-  {reviews.length ? <ul class="list">{reviews.map((r) => <li><a class="title" href={url(`life/reviews/${catSlug(r.data.category)}/${r.id}/`)}>{r.data.title}</a> <span class="stars">{stars(r.data.rating)}</span></li>)}</ul>
-    : <p class="empty">No reviews yet.</p>}
+  <section>
+    <div class="sec-head"><h2>Latest diary</h2>{diary.length > 3 && <a href={url('life/diary/')}>All entries →</a>}</div>
+    <DiaryList items={diary.slice(0, 3)} />
+  </section>
+  <section>
+    <div class="sec-head"><h2>Latest reviews</h2>{reviews.length > 3 && <a href={url('life/reviews/')}>All reviews →</a>}</div>
+    <ReviewList items={reviews.slice(0, 3)} filters={false} />
+  </section>
 </Base>

@@ -1,22 +1,24 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Empty from './Empty.astro';
+import Stars from './Stars.astro';
 import { url } from '../site';
-import { categories, catSlug, fmtDate, stars } from '../lib';
-interface Props { items: CollectionEntry<'reviews'>[]; current?: string }
-const { items, current } = Astro.props;
+import { categories, catSlug, fmtDate } from '../lib';
+interface Props { items: CollectionEntry<'reviews'>[]; current?: string; filters?: boolean }
+const { items, current, filters = true } = Astro.props;
 ---
-<div class="filters">
+{filters && <nav class="filters" aria-label="Review categories">
   <a href={url('life/reviews/')} aria-current={!current ? 'page' : undefined}>All</a>
   {categories.map((c) => <a href={url(`life/reviews/${c.slug}/`)} aria-current={current === c.slug ? 'page' : undefined}>{c.label}</a>)}
-</div>
+</nav>}
 {items.length === 0
-  ? <p class="empty">No reviews here yet.</p>
-  : <ul class="list">
+  ? <Empty title="No reviews here yet." text="Check back soon." />
+  : <ul class="rows">
       {items.map((r) => (
-        <li>
-          <a class="title" href={url(`life/reviews/${catSlug(r.data.category)}/${r.id}/`)}>{r.data.title}</a>
-          {r.data.creator && <span class="muted"> · {r.data.creator}</span>}
-          <div><span class="stars" aria-label={`${r.data.rating} out of 5`}>{stars(r.data.rating)}</span> <span class="meta">{r.data.category} · {fmtDate(r.data.date)}</span></div>
-        </li>
+        <li><a class="row" href={url(`life/reviews/${catSlug(r.data.category)}/${r.id}/`)}>
+          <span class="d">{fmtDate(r.data.date)}</span>
+          <span><span class="t">{r.data.title}</span>{r.data.creator && <span class="s"> · {r.data.creator}</span>} <span class="badge">{r.data.category}</span></span>
+          <Stars rating={r.data.rating} />
+        </a></li>
       ))}
     </ul>}

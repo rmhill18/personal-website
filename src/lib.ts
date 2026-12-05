@@ -9,7 +9,6 @@ export async function published<C extends 'projects' | 'diary' | 'reviews'>(name
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-export const stars = (r: number) => '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '');
 
 export const categories = [
   { key: 'movie', slug: 'movies', label: 'Movies' },

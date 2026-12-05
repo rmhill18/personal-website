@@ -9,6 +9,7 @@ const { c } = Astro.props;
 const items = (await published('reviews')).filter((r) => r.data.category === c.key);
 ---
 <Base side="life" title={`${c.label} reviews`}>
-  <h1>{c.label} reviews</h1>
+  <h1>Reviews</h1>
+  <p class="lead">{c.label}, rated out of five stars.</p>
   <ReviewList items={items} current={c.slug} />
 </Base>

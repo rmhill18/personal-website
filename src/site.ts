@@ -17,5 +17,15 @@ export const site = {
   },
 };
 
+export const initials = site.name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+export const contactLinks = () =>
+  Object.entries(site.links)
+    .filter(([, v]) => v)
+    .map(([k, v]) => ({
+      label: k === 'github' ? 'GitHub' : k === 'linkedin' ? 'LinkedIn' : 'Email',
+      href: k === 'email' ? `mailto:${v}` : v,
+      text: k === 'email' ? v : undefined,
+    }));
+
 export const url = (path = '') =>
   `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;

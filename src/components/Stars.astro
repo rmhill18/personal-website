@@ -1,0 +1,5 @@
+---
+interface Props { rating: number }
+const { rating } = Astro.props;
+---
+<span class="stars" style={`--r:${rating}`} role="img" aria-label={`${rating} out of 5 stars`}></span>

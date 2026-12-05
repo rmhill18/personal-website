@@ -11,10 +11,14 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 <Base side="pro" title={d.title} description={d.summary}>
-  <p class="meta"><a href={url('projects/')}>← Projects</a> · {fmtDate(d.date)}</p>
+  <a class="back" href={url('projects/')}>← All projects</a>
   <h1>{d.title}</h1>
   <p class="lead">{d.summary}</p>
   <ul class="tags">{d.tech.map((t) => <li>{t}</li>)}</ul>
-  <p>{d.url && <a href={d.url}>Live site</a>}{d.url && d.repo && ' · '}{d.repo && <a href={d.repo}>Code</a>}</p>
+  <p class="meta" style="margin-top:1rem">{fmtDate(d.date)}</p>
+  {(d.url || d.repo) && <div class="actions">
+    {d.url && <a class="button" href={d.url}>Open live site</a>}
+    {d.repo && <a class="button ghost" href={d.repo}>View code</a>}
+  </div>}
   <article class="prose"><Content /></article>
 </Base>

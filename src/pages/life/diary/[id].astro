@@ -4,13 +4,19 @@ import { render } from 'astro:content';
 import { url } from '../../../site';
 import { published, fmtDate } from '../../../lib';
 export async function getStaticPaths() {
-  return (await published('diary')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  const all = await published('diary');
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, newer: all[i - 1], older: all[i + 1] } }));
 }
-const { entry } = Astro.props;
+const { entry, newer, older } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base side="life" title={entry.data.title}>
-  <p class="meta"><a href={url('life/diary/')}>← Diary</a> · {fmtDate(entry.data.date)}{entry.data.mood && ` · ${entry.data.mood}`}</p>
+  <a class="back" href={url('life/diary/')}>← All entries</a>
   <h1>{entry.data.title}</h1>
+  <p class="meta">{fmtDate(entry.data.date)} {entry.data.mood && <span class="badge">{entry.data.mood}</span>}</p>
   <article class="prose"><Content /></article>
+  {(newer || older) && <div class="cards section">
+    {older && <a class="card" href={url(`life/diary/${older.id}/`)}><p>← Older</p><h3>{older.data.title}</h3></a>}
+    {newer && <a class="card" href={url(`life/diary/${newer.id}/`)}><p>Newer →</p><h3>{newer.data.title}</h3></a>}
+  </div>}
 </Base>

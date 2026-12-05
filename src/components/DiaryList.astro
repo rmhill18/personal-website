@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Empty from './Empty.astro';
+import { url } from '../site';
+import { fmtDate } from '../lib';
+interface Props { items: CollectionEntry<'diary'>[] }
+const { items } = Astro.props;
+---
+{items.length === 0
+  ? <Empty title="No diary entries yet." text="The first one is coming soon." />
+  : <ul class="rows">
+      {items.map((e) => (
+        <li><a class="row" href={url(`life/diary/${e.id}/`)}>
+          <span class="d">{fmtDate(e.data.date)}</span>
+          <span class="t">{e.data.title}</span>
+          {e.data.mood ? <span class="badge">{e.data.mood}</span> : <span></span>}
+        </a></li>
+      ))}
+    </ul>}

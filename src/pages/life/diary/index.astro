@@ -1,14 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { url } from '../../../site';
-import { published, fmtDate } from '../../../lib';
+import DiaryList from '../../../components/DiaryList.astro';
+import { published } from '../../../lib';
 const entries = await published('diary');
 ---
 <Base side="life" title="Diary">
   <h1>Diary</h1>
-  {entries.length === 0 ? <p class="empty">No entries yet.</p>
-    : <ul class="list">{entries.map((e) => (
-        <li><a class="title" href={url(`life/diary/${e.id}/`)}>{e.data.title}</a>
-          <div class="meta">{fmtDate(e.data.date)}{e.data.mood && ` · ${e.data.mood}`}</div></li>
-      ))}</ul>}
+  <p class="lead">Notes on days, ideas and progress, newest first.</p>
+  <div class="section"><DiaryList items={entries} /></div>
 </Base>

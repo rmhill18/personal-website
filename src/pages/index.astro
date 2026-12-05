@@ -1,27 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { site, url } from '../site';
+import { site, url, initials, contactLinks } from '../site';
 import { published } from '../lib';
 const projects = await published('projects');
 const featured = projects.filter((p) => p.data.featured);
-const shown = (featured.length ? featured : projects).slice(0, 3);
-const links = Object.entries(site.links).filter(([, v]) => v);
+const shown = (featured.length ? featured : projects).slice(0, 4);
+const links = contactLinks();
+const email = links.find((l) => l.text);
 ---
 <Base side="pro">
-  <h1>Hi, I'm {site.name.split(' ')[0]}.</h1>
-  <p class="lead">{site.role} in {site.location}. {site.tagline}</p>
+  <section class="hero">
+    <div class="avatar" aria-hidden="true">{initials}</div>
+    <div>
+      <h1>{site.name}</h1>
+      <p class="lead">{site.tagline}</p>
+      <ul class="chips"><li>{site.role}</li><li>{site.location}</li></ul>
+      <div class="actions">
+        <a class="button" href={url('resume/')}>View resume</a>
+        <a class="button ghost" href={url('projects/')}>See projects</a>
+        {email && <a class="button ghost" href={email.href}>Email me</a>}
+      </div>
+    </div>
+  </section>
 
-  <h2>Selected work</h2>
-  <ProjectList items={shown} />
-  {projects.length > shown.length && <p><a href={url('projects/')}>All projects →</a></p>}
+  <section>
+    <div class="sec-head"><h2>Selected work</h2>{projects.length > 0 && <a href={url('projects/')}>All projects →</a>}</div>
+    <ProjectList items={shown} />
+  </section>
 
-  <h2>Now</h2>
-  <ul>{site.now.map((n) => <li>{n}</li>)}</ul>
+  <section>
+    <h2>What I'm doing now</h2>
+    <div class="panel"><ul>{site.now.map((n) => <li>{n}</li>)}</ul></div>
+  </section>
 
-  <h2>Get in touch</h2>
-  {links.length
-    ? <p>{links.map(([k, v], i) => <>{i > 0 && ' · '}<a href={k === 'email' ? `mailto:${v}` : v}>{k === 'github' ? 'GitHub' : k === 'linkedin' ? 'LinkedIn' : 'Email'}</a></>)}</p>
-    : <p class="muted">Contact links coming soon.</p>}
-  <p><a class="button" href={url('resume/')}>View resume</a></p>
+  <section>
+    <h2>Get in touch</h2>
+    {links.length
+      ? <div class="cards">{links.map((l) => (
+          <a class="card" href={l.href}><h3>{l.label}</h3><p>{l.text ?? l.href.replace(/^https?:\/\//, '')}</p></a>
+        ))}</div>
+      : <p class="muted">Contact links coming soon.</p>}
+  </section>
 </Base>

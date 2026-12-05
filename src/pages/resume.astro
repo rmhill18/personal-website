@@ -1,33 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, url } from '../site';
+import Empty from '../components/Empty.astro';
+import { site, url, contactLinks } from '../site';
 import { resume as r } from '../resume';
 const empty = !r.summary && !r.experience.length && !r.education.length && !r.skills.length;
+const links = contactLinks();
 ---
 <Base side="pro" title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
   <h1>{site.name}</h1>
   <p class="lead">{site.role} · {site.location}</p>
-  {r.pdf && <p><a class="button" href={url(r.pdf)}>Download PDF</a></p>}
-  {empty && <p class="empty">The full resume is being updated. Check back soon.</p>}
-  {r.summary && <p>{r.summary}</p>}
-  {r.experience.length > 0 && <>
+  {links.length > 0 && <p class="meta">{links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.text ?? l.label}</a></>)}</p>}
+  {r.pdf && <div class="actions"><a class="button" href={url(r.pdf)}>Download PDF</a></div>}
+  {empty && <div class="section"><Empty title="The full resume is being updated." text="In the meantime, feel free to reach out by email." /></div>}
+  {r.summary && <section><h2>Summary</h2><p>{r.summary}</p></section>}
+  {r.experience.length > 0 && <section>
     <h2>Experience</h2>
     {r.experience.map((e) => (
-      <section>
-        <h3>{e.role} · {e.org}</h3>
-        <p class="meta">{e.when}</p>
+      <div class="resume-item">
+        <h3>{e.role} · <span class="muted">{e.org}</span></h3><span class="meta">{e.when}</span>
         <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
-      </section>
+      </div>
     ))}
-  </>}
-  {r.education.length > 0 && <>
+  </section>}
+  {r.education.length > 0 && <section>
     <h2>Education</h2>
     {r.education.map((e) => (
-      <section><h3>{e.degree}</h3><p class="meta">{e.school} · {e.when}</p>{e.notes && <p>{e.notes}</p>}</section>
+      <div class="resume-item"><h3>{e.degree} · <span class="muted">{e.school}</span></h3><span class="meta">{e.when}</span>{e.notes && <p style="grid-column:1/-1;margin:.3rem 0 0">{e.notes}</p>}</div>
     ))}
-  </>}
-  {r.skills.length > 0 && <>
+  </section>}
+  {r.skills.length > 0 && <section>
     <h2>Skills</h2>
-    {r.skills.map((s) => <p><strong>{s.group}:</strong> {s.items.join(', ')}</p>)}
-  </>}
+    {r.skills.map((s) => <div class="resume-item"><h3>{s.group}</h3><span></span><ul class="tags" style="grid-column:1/-1">{s.items.map((i) => <li>{i}</li>)}</ul></div>)}
+  </section>}
 </Base>
