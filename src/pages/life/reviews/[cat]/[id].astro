@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../../../../components/EditorButton.astro';
+import AdminButton from '../../../../components/AdminButton.astro';
 import Base from '../../../../layouts/Base.astro';
 import Stars from '../../../../components/Stars.astro';
 import { render } from 'astro:content';
@@ -17,7 +17,7 @@ const c = categories.find((x) => x.key === d.category)!;
 ---
 <Base side="life" title={`${d.title} review`}>
   <a class="back" href={url(`life/reviews/${c.slug}/`)}>← {c.label}</a>
-  <div class="title-row"><h1>{d.title}</h1><EditorButton collection="reviews" entry={entry.id} /></div>
+  <div class="title-row"><h1>{d.title}</h1><AdminButton edit="reviews" path={entry.filePath} /></div>
   {d.creator && <p class="lead">{d.creator}</p>}
   <div class="panel" style="display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center">
     <Stars rating={d.rating} /><span class="score">{d.rating} / 5</span>

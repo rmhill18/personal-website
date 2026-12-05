@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../components/EditorButton.astro';
+import AdminButton from '../components/AdminButton.astro';
 import Base from '../layouts/Base.astro';
 import Empty from '../components/Empty.astro';
 import { site, url, contactLinks } from '../site';
@@ -8,7 +8,7 @@ const empty = !r.summary && !r.experience.length && !r.education.length && !r.sk
 const links = contactLinks();
 ---
 <Base side="pro" title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
-  <div class="title-row"><h1>{site.name}</h1><EditorButton collection="settings" entry="resume" /></div>
+  <div class="title-row"><h1>{site.name}</h1><AdminButton edit="resume" path="src/data/resume.json" /></div>
   <p class="lead">{site.role} · {site.location}</p>
   {links.length > 0 && <p class="meta">{links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.text ?? l.label}</a></>)}</p>}
   {r.pdf && <div class="actions"><a class="button" href={url(r.pdf)}>Download PDF</a></div>}

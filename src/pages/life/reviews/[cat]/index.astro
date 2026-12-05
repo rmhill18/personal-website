@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../../../../components/EditorButton.astro';
+import AdminButton from '../../../../components/AdminButton.astro';
 import Base from '../../../../layouts/Base.astro';
 import ReviewList from '../../../../components/ReviewList.astro';
 import { published, categories } from '../../../../lib';
@@ -10,7 +10,7 @@ const { c } = Astro.props;
 const items = (await published('reviews')).filter((r) => r.data.category === c.key);
 ---
 <Base side="life" title={`${c.label} reviews`}>
-  <div class="title-row"><h1>Reviews</h1><EditorButton collection="reviews" label="New review" /></div>
+  <div class="title-row"><h1>Reviews</h1><AdminButton add="reviews" label="New review" preset={{ category: c.key }} /></div>
   <p class="lead">{c.label}, rated out of five stars.</p>
   <ReviewList items={items} current={c.slug} />
 </Base>

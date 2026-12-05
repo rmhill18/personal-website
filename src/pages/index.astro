@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../components/EditorButton.astro';
+import AdminButton from '../components/AdminButton.astro';
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { site, url, initials, contactLinks } from '../site';
@@ -14,7 +14,7 @@ const email = links.find((l) => l.text);
   <section class="hero">
     <div class="avatar" aria-hidden="true">{initials}</div>
     <div>
-      <div class="title-row"><h1>{site.name}</h1><EditorButton collection="settings" entry="site" /></div>
+      <div class="title-row"><h1>{site.name}</h1><AdminButton edit="site" path="src/data/site.json" /></div>
       <p class="lead">{site.tagline}</p>
       <ul class="chips"><li>{site.role}</li><li>{site.location}</li></ul>
       <div class="actions">

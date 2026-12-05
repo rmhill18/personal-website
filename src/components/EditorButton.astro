@@ -1,8 +1,0 @@
----
-// Shown only in a browser where the site editor (/admin/) has been opened.
-import { url } from '../site';
-interface Props { collection: string; entry?: string; label?: string }
-const { collection, entry, label } = Astro.props;
-const href = url(entry ? `admin/#/collections/${collection}/entries/${entry}` : `admin/#/collections/${collection}/new`);
----
-<a class="edit-btn" href={href} hidden data-editor-only>{entry ? '✎ Edit' : `+ ${label ?? 'New'}`}</a>

@@ -1,21 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Empty from '../../components/Empty.astro';
-import EditorButton from '../../components/EditorButton.astro';
+import AdminButton from '../../components/AdminButton.astro';
 import { Image } from 'astro:assets';
 import { published, photoImage, fmtDate } from '../../lib';
 const photos = (await published('photos'))
-  .map((p) => ({ ...p.data, src: photoImage(p.data.image) }))
+  .map((p) => ({ ...p.data, src: photoImage(p.data.image), filePath: p.filePath }))
   .filter((p) => p.src);
 ---
 <Base side="life" title="Photos">
-  <div class="title-row"><h1>Photos</h1><EditorButton collection="photos" label="Add photo" /></div>
+  <div class="title-row"><h1>Photos</h1><AdminButton add="photos" label="Add photo" /></div>
   <p class="lead">Amarillo and wherever else. Tap a photo to see it full size.</p>
   <div class="section">
     {photos.length === 0 ? <Empty title="No photos yet." text="The first ones are coming soon." />
       : <div class="gallery">{photos.map((p) => (
           <figure><a href={p.src!.src}><Image src={p.src!} alt={p.caption || 'Photo'} width={640} /></a>
-            <figcaption>{p.caption}{p.caption && ' · '}{fmtDate(p.date)}</figcaption></figure>
+            <figcaption>{p.caption}{p.caption && ' · '}{fmtDate(p.date)} <AdminButton edit="photos" path={p.filePath} /></figcaption></figure>
         ))}</div>}
   </div>
 </Base>

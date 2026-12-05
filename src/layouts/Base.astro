@@ -20,6 +20,7 @@ const links = contactLinks();
     {side === 'life' && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
+    <meta name="build" content={process.env.GITHUB_SHA ?? 'local'} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
@@ -53,8 +54,6 @@ const links = contactLinks();
             </>}
       </div>
     </footer>
-    <script is:inline>
-      try { if (localStorage.getItem('rh-editor') === '1') document.querySelectorAll('[data-editor-only]').forEach((el) => (el.hidden = false)); } catch {}
-    </script>
+    <script>import '../scripts/admin.ts';</script>
   </body>
 </html>

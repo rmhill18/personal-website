@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../../components/EditorButton.astro';
+import AdminButton from '../../components/AdminButton.astro';
 import Base from '../../layouts/Base.astro';
 import DiaryList from '../../components/DiaryList.astro';
 import ReviewList from '../../components/ReviewList.astro';
@@ -16,10 +16,10 @@ const sections = [
 ];
 ---
 <Base side="life" title="Off the clock" description="Diary, reviews and photos.">
-  <div class="title-row"><h1>Off the clock</h1><EditorButton collection="settings" entry="site" /></div>
+  <div class="title-row"><h1>Off the clock</h1><AdminButton edit="site" path="src/data/site.json" /></div>
   <p class="lead">{site.life_intro}</p>
-  <div class="actions" data-editor-only hidden style="margin-top:.5rem">
-    <EditorButton collection="diary" label="Diary entry" /><EditorButton collection="reviews" label="Review" /><EditorButton collection="photos" label="Photo" />
+  <div class="actions" data-admin hidden style="margin-top:.5rem">
+    <AdminButton add="diary" label="Diary entry" /><AdminButton add="reviews" label="Review" /><AdminButton add="photos" label="Photo" />
   </div>
   <div class="cards section">
     {sections.map((s) => (

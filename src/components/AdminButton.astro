@@ -1,0 +1,8 @@
+---
+// Hidden for visitors; admin mode (src/scripts/admin-ui.ts) reveals it and handles the click.
+interface Props { add?: string; edit?: string; path?: string; label?: string; preset?: Record<string, string> }
+const { add, edit, path, label, preset } = Astro.props;
+---
+<button type="button" class:list={['edit-btn', { ghost: !!edit }]} hidden data-admin
+  data-new={add} data-edit={edit} data-path={path} data-preset={preset ? JSON.stringify(preset) : undefined}
+>{edit ? 'Edit' : `+ ${label ?? 'New'}`}</button>

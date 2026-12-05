@@ -1,3 +1,2 @@
 User-agent: *
 Disallow: /personal-website/life/
-Disallow: /personal-website/admin/

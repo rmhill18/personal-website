@@ -37,11 +37,13 @@ It has two sides that never mix:
 3. **Polish:** custom domain, Open Graph images, an RSS feed for the diary, a review filter by category.
 
 ## How to add content
-**Easiest: the site editor** at https://rmhill18.github.io/personal-website/admin/ (Sveltia CMS, config in `public/admin/config.yml`).
-- Sign in with a GitHub fine-grained personal access token (repo: personal-website only; permission: Contents read/write). Rhett creates and pastes it himself; it never goes through Claude.
-- Forms for Diary, Reviews, Photos, Projects, and "Site info & resume" (`src/data/site.json`, `src/data/resume.json`).
-- Each save is a commit to `main`; the site redeploys in about a minute. **Run `git pull` before working locally**, since the editor commits straight to GitHub.
-- After the editor has been opened once in a browser, the site shows "+ New" and "Edit" buttons in that browser only (localStorage flag `rh-editor`).
+**Easiest: admin mode, right on the site.** Open https://rmhill18.github.io/personal-website/?admin once per device and sign in.
+- Sign-in uses a GitHub fine-grained personal access token (repo: personal-website only; permission: Contents read/write). Rhett creates and pastes it himself; it never goes through Claude. It is kept in that browser's localStorage (`rh-admin-token`).
+- Signed in, every page shows "+ New" and "Edit" buttons, and a bar at the bottom: + Diary, + Review, + Photo, + Project, Site info, Resume, Sign out.
+- Forms open on the page. Saving commits straight to `main` through the GitHub contents API; the page waits until the live site's `<meta name="build">` shows that commit, then opens the item.
+- Photos are shrunk in the browser (max 2000px JPEG) before upload. A resume PDF uploads to `public/resume.pdf`.
+- Code: `src/scripts/admin.ts` (tiny loader every visitor gets; does nothing without a key or `?admin`) and `src/scripts/admin-ui.ts` (loaded only for the owner). Buttons: `src/components/AdminButton.astro`.
+- **Run `git pull` before working locally**, since admin mode commits straight to GitHub.
 
 By hand (Markdown files):
 - Diary: `src/content/diary/2026-12-04-title.md` with `title`, `date`, optional `mood`.
@@ -70,3 +72,4 @@ Ask for these over time; he can also add them himself in the editor.
 - Next: Rhett supplies content (see the checklist in the last session): resume, about text, photo, projects, links, first diary/review/photos.
 - Preview for comments: claude.ai artifact 51c8468c-6b9b-40bf-a6aa-cdcce193a1a9, built with `PUBLIC_SHOW_DRAFTS=1 npx astro build --base / --outDir <dir>` and bundled into one hash-routed page.
 - 2026-12-05: Added the site editor (/admin/, Sveltia CMS with token sign-in), editor-only + New / Edit buttons, photos as entries, site text and resume moved to JSON.
+- 2026-12-05: Replaced the /admin/ editor with admin mode built into the site (Rhett wanted to add things directly on the site). Tested every save path against a mocked GitHub API.

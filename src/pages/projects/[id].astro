@@ -1,5 +1,5 @@
 ---
-import EditorButton from '../../components/EditorButton.astro';
+import AdminButton from '../../components/AdminButton.astro';
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { published, fmtDate } from '../../lib';
@@ -13,7 +13,7 @@ const d = entry.data;
 ---
 <Base side="pro" title={d.title} description={d.summary}>
   <a class="back" href={url('projects/')}>← All projects</a>
-  <div class="title-row"><h1>{d.title}</h1><EditorButton collection="projects" entry={entry.id} /></div>
+  <div class="title-row"><h1>{d.title}</h1><AdminButton edit="projects" path={entry.filePath} /></div>
   <p class="lead">{d.summary}</p>
   <ul class="tags">{d.tech.map((t) => <li>{t}</li>)}</ul>
   <p class="meta" style="margin-top:1rem">{fmtDate(d.date)}</p>
